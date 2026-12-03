@@ -9,8 +9,6 @@
 <body class="index">
   <!--
     Шапка главной страницы.
-    Здесь находится имя автора, которое работает как ссылка на текущую страницу,
-    и простая навигация по основным секциям главной.
   -->
   <header class="site-header">
     <a class="brand" href="index.html">nikolai volkov</a>
@@ -23,8 +21,6 @@
 
   <!--
     Основной контент страницы.
-    Эта страница повторяет композицию Portfolio 1 из макета Figma:
-    большой вводный кадр, список проектов, блок about и нижняя сетка.
   -->
   <main class="page">
     <!--
@@ -36,8 +32,6 @@
 
     <!--
       Секция с проектами.
-      Каждая карточка здесь играет роль превью проекта и ведёт на общий шаблон project-page.html
-      с нужным id проекта в адресе.
     -->
     <section id="projects" class="project-list" aria-label="Список проектов" data-projects-scroll>
       <div class="project-backdrops" aria-hidden="true" data-project-backdrops></div>
@@ -54,18 +48,30 @@
       <div class="about-preview__copy">
         <p class="about-label">About Nikolai Volkov</p>
         <p class="about-quote">
-          "Всегда быть в моменте - быть частью истории, но по другую сторону камеры
+          "Being in the moment, but on the other side of the camera"
+        </p>
+         <p class="about-text">
+          Nikolai is a videomaker and photographer who works with stories about nature,
+          travel, and people passionate about their craft.
+          His work combines the beauty of landscapes, documentary sincerity,
+          and a pure visual rhythm.
+
+          Whether working on commercial or personal projects, he places special 
+          emphasis on natural light, a sense of physical presence, and the details 
+          that make a scene feel authentic rather than staged.
+        </p>
+         <p class="about-quote">
+          "Быть в моменте, но по другую сторону камеры"
         </p>
         <p class="about-text">
           Николай — видеомейкер и фотограф, работающий с историями о природе,
-          путешествиях, о людях, горящих своим делом. А также с брендами и портретами.
-          В его работах сочетаются суровая красота пейзажей, документальная искренность
+          путешествиях и о людях, горящих своим делом.
+          В его работах сочетаются красота пейзажей, документальная искренность
           и чистый визуальный ритм.
-        </p>
-        <p class="about-text">
+          
           Работая как над коммерческими, так и над личными проектами, он уделяет
           особое внимание естественному свету, ощущению физического присутствия
-          и деталям, благодаря которым сцена выглядит настоящей, а не постановочной.
+          и деталям, благодаря которым сцена выглядит не постановочной, а настоящей.
         </p>
       </div>
 
@@ -162,6 +168,8 @@
     const backdrops = [...projects.querySelectorAll(".project-backdrop")];
 
     let activeIndex = -1;
+    let isScrolling = false;
+    let scrollSettleTimer;
 
     const setActiveProject = (index) => {
       if (index === activeIndex) return;
@@ -202,8 +210,9 @@
 
       cards.forEach((card, index) => {
         const cardRect = card.getBoundingClientRect();
-        const cardCenter = cardRect.top + cardRect.height / 2;
-        const distance = Math.abs(cardCenter - activationLine);
+        const titleRect = card.querySelector(".project-card__title").getBoundingClientRect();
+        const titleCenter = titleRect.top + titleRect.height / 2;
+        const distance = Math.abs(titleCenter - activationLine);
 
         if (distance < nearestDistance) {
           nearestDistance = distance;
@@ -220,21 +229,40 @@
       setActiveProject(nearestIndex);
     };
 
+    const finishScroll = () => {
+      clearTimeout(scrollSettleTimer);
+      if (!isScrolling) return;
+
+      isScrolling = false;
+      updateActiveProject();
+    };
+
+    const handleScroll = () => {
+      isScrolling = true;
+      clearTimeout(scrollSettleTimer);
+      scrollSettleTimer = setTimeout(finishScroll, 250);
+    };
+
     // Наведение мыши и клавиатурный фокус.
     cards.forEach((card, index) => {
-      card.addEventListener("mouseenter", () => setActiveProject(index));
+      card.addEventListener("mouseenter", () => {
+        if (!isScrolling) setActiveProject(index);
+      });
       card.addEventListener("focus", () => setActiveProject(index));
 
-      card.addEventListener("mouseleave", updateActiveProject);
-      card.addEventListener("blur", updateActiveProject);
+      card.addEventListener("mouseleave", () => {
+        if (!isScrolling) updateActiveProject();
+      });
+      card.addEventListener("blur", () => {
+        if (!isScrolling) updateActiveProject();
+      });
     });
 
     updateActiveProject();
 
-    window.addEventListener("scroll", updateActiveProject, {
+    window.addEventListener("scroll", handleScroll, {
       passive: true
     });
-
     window.addEventListener("resize", updateActiveProject);
   })();
 </script>

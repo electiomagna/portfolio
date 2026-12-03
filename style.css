@@ -10,17 +10,153 @@ html {
   scroll-behavior: smooth;
 }
 
+/* добавляем шрифт HeyNovember */
+@font-face {
+  font-family: "Hey November";
+  src: url("fonts/HeyNovember.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+}
+
 :root {
-  --header-height: 90px;
+  --site-inline-gutter: max(56px, calc((100vw - 1280px) / 2));
+
+  /* Шрифт и размер основных надписей. */
+  --type-body-family: "Manrope", sans-serif;
+  --type-body-size: 16px;
+  --type-body-weight: 400;
+  --type-small-family: var(--type-body-family);
+  --type-small-size: 10px;
+  --type-small-weight: 400;
+  --type-copyright-family: var(--type-small-family);
+  --type-copyright-size: var(--type-small-size);
+  --type-copyright-weight: var(--type-small-weight);
+
+
+  /* Header: имя автора и ссылки About / Projects / Contact. */
+  --type-header-family: "Inter", sans-serif;
+  --type-brand-family: "Hey November", sans-serif; /* Имя */
+  --type-brand-size: 13px;
+  --type-brand-weight: 400;
+  --type-navigation-family: var(--type-header-family); /* About / Projects / Contact */
+  --type-navigation-size: 11px;
+  --type-navigation-size-mobile: 11px;
+  --type-navigation-weight: 800;
+
+  /* Подписи и названия проектов на главной. */
+  --type-project-meta-family: var(--type-body-family); /* Проект - подпись */
+  --type-project-meta-size:13px;
+  --type-project-meta-weight: 400;
+  --type-project-title-family: var(--type-body-family); /* Проект - название */
+  --type-project-title-size: clamp(25px, 2vw, 55px);
+  --type-project-title-weight: 400;
+  --type-project-title-active-weight: 700;
+
+  /* Текст блока About. */
+  --type-about-label-family: var(--type-body-family);
+  --type-about-label-size: 25px;
+  --type-about-label-weight: 100;
+  --type-about-quote-family: var(--type-body-family);
+  --type-about-quote-size: 13px;
+  --type-about-quote-weight: 400;
+  --about-quote-margin-top: 24px;
+  --type-about-body-family: var(--type-body-family);
+  --type-about-body-size: 13px;
+  --type-about-body-weight: 400;
+
+  /* Ссылки и подписи в нижнем блоке. */
+  --type-social-family: var(--type-body-family);
+  --type-social-size: 8px;
+  --type-social-weight: 400;
+
+  /* Текст страниц проектов и блока связанных проектов. */
+  --type-detail-title-family: var(--type-body-family);
+  --type-detail-title-size: clamp(15px, 2vw, 50px);
+  --type-detail-title-weight: 400;
+  --type-detail-body-family: var(--type-body-family);
+  --type-detail-body-size: 13px;
+  --type-detail-body-weight: 400;
+  --type-related-label-family: var(--type-body-family);
+  --type-related-label-size: 12px;
+  --type-related-label-weight: 400;
+  --type-related-meta-family: var(--type-body-family);
+  --type-related-meta-size: 11px;
+  --type-related-meta-weight: 400;
+  --type-related-title-family: var(--type-body-family);
+  --type-related-title-size: clamp(24px, 2.1vw, 40px);
+  --type-related-title-weight: 400;
 }
 
 /* Общий фон и базовая типографика, близкие к тёмному макету из Figma. */
 body {
+  --header-height: 90px;
   min-height: 100vh;
   padding-top: var(--header-height);
   background: #1b1b1b;
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
   color: #f4f4f4;
-  font-family: "Koulen", Arial, Helvetica, sans-serif;
+}
+body.project-page {
+  background: #fff;
+  color: #111;
 }
 
 /* Ссылки по умолчанию не меняют цвет относительно окружения. */
@@ -56,10 +192,10 @@ video {
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-height);
-  padding: 0 max(56px, calc((100vw - 1280px) / 2));
-  background: #f7f7f4;
+  padding: 0 var(--site-inline-gutter);
+  background: #fff;
   color: #111111;
-  font-family: "Hey November", Arial, Helvetica, sans-serif;
+  font-family: var(--type-header-family);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
 }
 
@@ -69,32 +205,26 @@ video {
 .section-label,
 .site-footer a,
 .footer-copy {
-  font-size: 10px;
+  font-family: var(--type-brand-family);
+  font-size: var(--type-small-size);
   line-height: 1; 
   letter-spacing: 0.08em;
-  text-transform: lowercase;
+  text-transform: none;
 }
 
-/* добавляем шрифт HeyNovember */
-@font-face {
-  font-family: "Hey November";
-  src: url("fonts/HeyNovember.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-}
 /* Имя автора на главной вверху слева. */
 .brand,
 .footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 18px;
-  font-size: 14px;
-  font-family: "Hey November", Arial, Helvetica, sans-serif;
-  font-weight: 400;
+  font-size: var(--type-brand-size);
+  font-family: var(--type-brand-family);
+  font-weight: var(--type-brand-weight);
   line-height: 1;
   letter-spacing: 0.12em;
   font-style: normal;
-  text-transform: lowercase;
+  text-transform: none;
   margin-left: 0;
 }
 
@@ -123,8 +253,9 @@ video {
 }
 
 .site-nav a {
-  font-size: 13px;
-  font-weight: 800;
+  font-size: var(--type-navigation-size);
+  font-family: var(--type-navigation-family);
+  font-weight: var(--type-navigation-weight);
   letter-spacing: 0.24em;
   text-transform: uppercase; /* шрифт заглавными */
   color: #0f0f0f;
@@ -173,7 +304,7 @@ video {
   z-index: 1;
   min-height: auto;
   margin-top: 0px; /* отступ между hero и project*/
-  padding: var(--project-text-offset) 0 100px var(--project-side-offset);
+  padding: var(--project-text-offset) 0 0 var(--project-side-offset);
   overflow: visible;
   background: #1b1b1b;
   isolation: isolate;
@@ -201,7 +332,7 @@ video {
   opacity: 0;
   filter: brightness(0.68);
   pointer-events: none;
-  transition: opacity 650ms ease;
+  transition: opacity 300ms ease;
 }
 
 .project-backdrop.is-active {
@@ -242,6 +373,11 @@ video {
   margin-top: 0;
 }
 
+/* Последний пункт завершает секцию без длинного пустого хвоста. */
+.project-card:last-child {
+  padding-bottom: 0;
+}
+
 /* Изображения внутри ссылок остаются в разметке, но фон теперь управляется sticky-слоем. */
 .project-card img {
   display: none;
@@ -252,9 +388,11 @@ video {
   position: relative;
   display: block;
   margin-bottom: 8px;
-  font-size: 15px;
+  font-family: var(--type-project-meta-family);
+  font-size: var(--type-project-meta-size);
+  font-weight: var(--type-project-meta-weight);
   letter-spacing: 0.08em;
-  text-transform: lowercase;
+  text-transform: none;
   color: rgba(255, 255, 255, 0.76);
   transition: color 220ms ease, opacity 220ms ease;
   z-index: 2;
@@ -264,9 +402,11 @@ video {
 .project-card__title {
   position: relative;
   display: inline-block;
-  font-size: clamp(28px, 2.6vw, 55px);
+  font-family: var(--type-project-title-family);
+  font-size: var(--type-project-title-size);
   line-height: 1.05;
-  font-weight: 400;
+  font-weight: var(--type-project-title-weight);
+  text-transform: none;
   color: rgba(255, 255, 255, 0.78);
   transition: color 220ms ease, opacity 220ms ease, font-weight 220ms ease;
   z-index: 2;
@@ -274,6 +414,7 @@ video {
 
 .project-card__title::after {
   content: "";
+  display: block;
   position: absolute;
   left: 0;
   right: 0;
@@ -287,10 +428,13 @@ video {
 
 .project-card:hover .project-card__title,
 .project-card:focus-visible .project-card__title {
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-.project-list:has(> .project-card.is-active) .project-card:not(.is-active) .project-card__meta,
+.project-list:has(> .project-card.is-active) .project-card:not(.is-active) .project-card__meta {
+  opacity: 0.38;
+}
+
 .project-list:has(> .project-card.is-active) .project-card:not(.is-active) .project-card__title {
   opacity: 0.38;
 }
@@ -298,11 +442,11 @@ video {
 .project-card.is-active .project-card__meta,
 .project-card.is-active .project-card__title {
   opacity: 1;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .project-card.is-active .project-card__title {
-  font-weight: 700;
+  font-weight: var(--type-project-title-active-weight);
 }
 
 .project-card:hover .project-card__title::after,
@@ -314,8 +458,10 @@ video {
   About-блок на главной.
 */
 .about-preview {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  margin: 30px auto 0;
+  margin: 190px auto 0;
 
   display: grid;
   grid-template-columns: 720px 500px;
@@ -324,6 +470,7 @@ video {
   align-items: center;
   padding: 100px max(56px, calc((100vw - 1280px) / 2));
   box-sizing: border-box;
+  background: #1b1b1b;
 }
 
 /* Контейнер с портретом автора */
@@ -351,26 +498,27 @@ video {
 
 /* About Author */
 .about-label {
-  /* font-family: "Hey November", Arial, sans-serif; */
-  font-size: 25px;
-  font-weight: 700;
+  font-family: var(--type-about-label-family);
+  font-size: var(--type-about-label-size);
+  font-weight: var(--type-about-label-weight);
   /* text-transform: uppercase; */
 }
 
 /* Цитата */
 .about-quote {
-  /* font-family: "Hey November", Arial, sans-serif; */
-  font-size: 14px;
-  font-weight: 400;
-  font-style: italic;
+  font-family: var(--type-about-quote-family);
+  font-size: var(--type-about-quote-size);
+  font-weight: var(--type-about-quote-weight);
+  font-style: none;
   line-height: 1.12;
+  margin-top: var(--about-quote-margin-top);
 }
 
 /* Основной текст */
 .about-text {
-  /* font-family: "Hey November", Arial, sans-serif; */
-  font-size: 13px;
-  font-weight: 400;
+  font-family: var(--type-about-body-family);
+  font-size: var(--type-about-body-size);
+  font-weight: var(--type-about-body-weight);
   font-style: normal;
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.8);
@@ -379,6 +527,10 @@ video {
 /* Отступ между абзацами */
 .about-preview__copy p + p {
   margin-top: 12px;
+}
+
+.about-preview__copy .about-text + .about-quote {
+  margin-top: 150px;
 }
 /* Круглые ссылки на соцсети в about-блоке. */
 .social-links {
@@ -394,8 +546,10 @@ video {
   border: 1px solid rgba(255, 255, 255, 0.42);
   border-radius: 50%;
   display: grid;
+  font-family: var(--type-social-family);
+  font-weight: var(--type-social-weight);
   place-items: center;
-  font-size: 8px;
+  font-size: var(--type-social-size);
   letter-spacing: 0.04em;
 }
 
@@ -435,20 +589,44 @@ video {
 .project-detail {
   display: grid;
   justify-items: center;
-  padding: 92px 24px 0;
+  padding: 92px var(--site-inline-gutter) 0;
+}
+
+.project-detail .project-card__meta {
+  color: #1a1a1a;
 }
 
 .project-detail__title {
   margin-bottom: 56px;
-  font-size: clamp(42px, 6vw, 112px);
+  font-family: var(--type-detail-title-family);
+  font-size: var(--type-detail-title-size);
   line-height: 1;
-  font-weight: 400;
+  font-weight: var(--type-detail-title-weight);
+  text-transform: uppercase;
   text-align: center;
 }
 
 .project-detail__video {
-  width: min(100%, 980px);
+  width: 100%;
   background: #4d4d4d;
+}
+
+.project-detail__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-detail__video-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+iframe.project-detail__video {
+  border: 0;
 }
 
 .project-detail__video--wide {
@@ -462,14 +640,52 @@ video {
 }
 
 .project-detail__text p {
-  font-size: 13px;
+  font-family: var(--type-detail-body-family);
+  font-size: var(--type-detail-body-size);
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.78);
+  color: #000;
 }
 
 .project-detail__video--vertical {
   width: min(100%, 420px);
   aspect-ratio: 9 / 16;
+}
+
+.project-detail__vertical-video {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 56px;
+}
+
+.project-detail__vertical-video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  align-items: start;
+  gap: 24px;
+}
+
+.project-detail__vertical-video-grid .project-detail__video--vertical {
+  width: min(100%, 420px);
+}
+
+.project-detail__vertical-video-item {
+  width: 100%;
+  margin: 0;
+}
+
+.project-detail__vertical-video-caption {
+  margin-bottom: 8px;
+  color: #0f0f0f;
+  font-family: var(--type-navigation-family);
+  font-size: var(--type-navigation-size);
+  font-weight: var(--type-navigation-weight);
+  letter-spacing: 0.24em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .project-gallery {
@@ -481,6 +697,7 @@ video {
 .project-page .project-gallery {
   margin-bottom: 0;
 }
+
 
 .project-gallery__image {
   width: 100%;
@@ -500,11 +717,13 @@ video {
 
 .related-projects__label {
   margin-bottom: 32px;
-  font-size: 12px;
+  font-family: var(--type-related-label-family);
+  font-size: var(--type-related-label-size);
+  font-weight: var(--type-related-label-weight);
   line-height: 1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.54);
+  color: #000;
 }
 
 .related-projects__grid {
@@ -533,18 +752,22 @@ video {
 
 .related-project-card__meta {
   margin-top: 8px;
-  font-size: 11px;
+  font-family: var(--type-related-meta-family);
+  font-size: var(--type-related-meta-size);
+  font-weight: var(--type-related-meta-weight);
   line-height: 1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.54);
+  color: #000;
 }
 
 .related-project-card__title {
-  font-size: clamp(24px, 2.1vw, 40px);
+  font-family: var(--type-related-title-family);
+  font-size: var(--type-related-title-size);
+  font-weight: var(--type-related-title-weight);
   line-height: 1;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
+  color: #000;
 }
 
 /* Футер с контактами. */
@@ -559,14 +782,24 @@ video {
   grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
   align-items: center;
   gap: 32px;
-  color: rgba(255, 255, 255, 0.72);
+  color: #ffffff;
+}
+
+.project-page .site-footer {
+  border-top-color: rgba(0, 0, 0, 0.18);
+  color: #000;
 }
 
 .site-footer .footer-brand {
   justify-self: start;
-  font-size: 14px;
+  font-family: var(--type-brand-family);
+  font-size: var(--type-brand-size);
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.78);
+}
+
+.project-page .site-footer .footer-brand {
+  color: #000;
 }
 
 .footer-links {
@@ -586,9 +819,18 @@ video {
   transition: color 180ms ease;
 }
 
+.project-page .footer-links a {
+  color: #000;
+}
+
 .footer-links a:hover,
 .footer-links a:focus-visible {
   color: #ffffff;
+}
+
+.project-page .footer-links a:hover,
+.project-page .footer-links a:focus-visible {
+  color: #000;
 }
 
 .footer-links svg {
@@ -599,29 +841,68 @@ video {
 
 .footer-copy {
   justify-self: end;
+  font-family: var(--type-copyright-family);
+  font-size: var(--type-copyright-size);
   color: rgba(255, 255, 255, 0.62);
+}
+
+.project-page .footer-copy {
+  color: #000;
+}
+
+@media (min-width: 901px) {
+  .project-card {
+    padding-bottom: 125px;
+  }
 }
 
 /* Планшетная адаптация: делаем главную и project более вертикальными. */
 @media (max-width: 900px) {
+  :root {
+    --site-inline-gutter: 24px;
+  }
+
   .home-page .page,
+  .index .page,
   .project-page .page {
     max-width: none;
     margin-left: auto;
   }
 
   .about-preview {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
+    max-width: none;
+    gap: 32px;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .about-preview__media {
+    width: min(100%, 640px);
+    height: auto;
+    aspect-ratio: 542 / 560;
+  }
+
+  .about-preview__copy {
+    width: min(100%, 640px);
   }
 
   .project-detail {
-    padding-right: 20px;
-    padding-left: 20px;
+    padding-right: var(--site-inline-gutter);
+    padding-left: var(--site-inline-gutter);
   }
 
   .project-detail__text {
-    margin: 40px auto 56px;
+    margin: 40px auto;
+  }
+
+  .project-detail__vertical-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-detail__vertical-video {
+    margin-bottom: 40px;
   }
 
   .related-projects {
@@ -637,10 +918,12 @@ video {
 /* Мобильная адаптация: компактная шапка и более простые сетки. */
 @media (max-width: 640px) {
   :root {
-    --header-height: 126px;
+    --site-inline-gutter: 16px;
   }
 
   body {
+    --header-height: 64px;
+    --type-about-label-size: clamp(20px, 5.5vw, 23px);
     padding-top: var(--header-height);
   }
 
@@ -648,27 +931,84 @@ video {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    min-height: 126px;
-    gap: 18px;
-    padding: 20px 24px;
+    min-height: var(--header-height);
+    gap: 8px;
+    padding: 8px var(--site-inline-gutter);
   }
+
   .brand {
+    flex: 0 1 auto;
+    gap: 8px;
     white-space: nowrap;
+  }
+
+  .brand::before {
+    flex: 0 0 22px;
+    width: 22px;
+    height: 30px;
+    border-width: 3px;
+    background:
+      linear-gradient(currentColor, currentColor) 50% 34% / 100% 3px no-repeat,
+      linear-gradient(currentColor, currentColor) 50% 66% / 100% 3px no-repeat;
   }
 
   .site-nav {
+    width: auto;
+    flex: 0 0 auto;
+    justify-content: flex-end;
     flex-wrap: nowrap;
     white-space: nowrap;
-    gap: 12px 24px;
+    gap: clamp(16px, 3.4vw, 23px);
+    padding: 0;
   }
 
   .site-nav a {
-    font-size: 11px;
-    letter-spacing: 0.18em;
+    font-size: clamp(8px, 2.5vw, 10px);
+    letter-spacing: 0.06em;
   }
 
   .page {
     padding-top: 0;
+  }
+
+  .index .home-hero {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 0;
+    height: calc(100vh - var(--header-height));
+    height: calc(100svh - var(--header-height));
+    min-height: 320px;
+    aspect-ratio: auto;
+  }
+
+  .index .project-list {
+    --project-text-offset: 56px;
+    --project-side-offset: 20px;
+    padding: var(--project-text-offset) 0 72px var(--project-side-offset);
+    background: transparent;
+  }
+
+  .index .project-backdrops {
+    display: none;
+  }
+
+  .index .project-card {
+    width: 100vw;
+    padding: 16px 18px 96px var(--project-side-offset);
+  }
+
+  .index .project-card:last-child {
+    padding-bottom: 0;
+  }
+
+  .index .project-card__meta {
+    font-size: clamp(11px, 3vw, 13px);
+  }
+
+  .index .project-card__title {
+    max-width: calc(100vw - 40px);
+    font-size: clamp(24px, 7vw, 38px);
+    overflow-wrap: anywhere;
   }
 
   .about-preview {
@@ -678,8 +1018,8 @@ video {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 32px;
-    padding: 60px 16px 80px;
+    gap: 24px;
+    padding: 48px 20px 64px;
     box-sizing: border-box;
   }
 
@@ -697,20 +1037,109 @@ video {
 
   .about-preview__copy {
     width: 100%;
-    max-width: none;
-  }
-  .project-list {
-    --project-side-offset: 28px;
-
-    padding: 88px 0 88px var(--project-side-offset);
+    max-width: 640px;
+    gap: 12px;
   }
 
-  .project-backdrops {
-    margin-left: 0;
+  .about-preview__copy p + p {
+    margin-top: 0;
   }
 
-  .project-card {
-    width: 100vw;
+  .about-preview__copy .about-text + .about-quote {
+    margin-top: 24px;
+  }
+
+  .about-quote {
+    line-height: 1.3;
+  }
+
+  .about-text {
+    line-height: 1.55;
+  }
+
+  .placeholder-grid--home {
+    position: relative;
+    z-index: 1;
+    gap: 0;
+  }
+
+  .project-detail {
+    padding: 48px var(--site-inline-gutter) 0;
+  }
+
+  .project-detail__title {
+    max-width: 100%;
+    margin-bottom: 32px;
+    font-size: clamp(24px, 7vw, 40px);
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .project-detail__video {
+    width: 100%;
+  }
+
+  .project-detail__text {
+    width: 100%;
+    margin: 32px auto;
+    text-align: left;
+  }
+
+  .project-detail__vertical-video {
+    margin-bottom: 32px;
+  }
+
+  .project-detail__vertical-video-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .project-detail__vertical-video-caption {
+    margin-bottom: 6px;
+    font-size: clamp(8px, 2.5vw, 10px);
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  .project-detail__text p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .project-gallery {
+    width: 100%;
+  }
+
+  .related-projects {
+    margin: 0 20px;
+    padding: 56px 0 64px;
+  }
+
+  .related-projects__label {
+    margin-bottom: 24px;
+    line-height: 1.3;
+  }
+
+  .project-page .related-projects__label,
+  .project-page .related-project-card__meta {
+    color: rgba(0, 0, 0, 0.58);
+  }
+
+  .project-page .related-project-card__title {
+    color: rgba(0, 0, 0, 0.9);
+  }
+
+  .related-projects__grid {
+    gap: 32px;
+  }
+
+  .related-project-card {
+    gap: 10px;
+  }
+
+  .related-project-card__title {
+    font-size: clamp(24px, 7vw, 34px);
+    line-height: 1.08;
   }
 
   .placeholder-grid {
@@ -718,20 +1147,34 @@ video {
   }
 
   .site-footer {
-    margin: 0 24px;
-    grid-template-columns: 1fr auto;
-    justify-items: start;
-    gap: 24px;
+    margin: 0 20px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: repeat(2, auto);
+    align-items: center;
+    justify-items: stretch;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 40px 0;
+  }
+
+  .site-footer .footer-brand {
+    grid-column: 1;
+    grid-row: 1 / span 2;
   }
 
   .footer-links {
-    justify-content: flex-start;
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
     flex-wrap: nowrap;
-    gap: 14px 22px;
+    gap: 10px;
   }
 
   .footer-copy {
-    justify-self: start;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+    text-align: right;
   }
     .related-projects__grid {
     display: flex;

@@ -15,7 +15,8 @@
       document.title = `${project.title} | Nikolai Volkov Portfolio`;
 
       const title = document.querySelector("[data-project-title]");
-      const video = document.querySelector("[data-project-video]");
+      const meta = document.querySelector("[data-project-meta]");
+      const videoContainer = document.querySelector("[data-project-video]");
       const description = document.querySelector("[data-project-description]");
       const gallery = document.querySelector("[data-project-gallery]");
       const relatedProjects = document.querySelector("[data-related-projects]");
@@ -24,12 +25,36 @@
       const nextProject = portfolioProjects[(projectIndex + 1) % portfolioProjects.length];
 
       title.textContent = project.title;
+      meta.textContent = project.meta;
       description.textContent = project.description;
 
-      const videoType = project.video.endsWith(".mov") ? "video/quicktime" : "video/mp4";
-      video.innerHTML = `<source src="${project.video}" type="${videoType}">`;
-      video.load();
-      video.setAttribute("aria-label", `Видео проекта ${project.title}`);
+      if (project.cover) {
+        videoContainer.innerHTML = `<img class="project-detail__cover" src="${project.cover}" alt="${project.title}">`;
+      } else if (project.video) {
+        videoContainer.innerHTML = renderProjectVideo(project.video, project.title, "wide");
+      } else {
+        videoContainer.hidden = true;
+      }
+
+      const verticalVideoContainer = document.querySelector("[data-project-vertical-video]");
+      const verticalVideoItems = [
+        ...(Array.isArray(project.verticalVideos) ? project.verticalVideos : []),
+        ...(project.verticalVideo ? [project.verticalVideo] : [])
+      ].map((item) => typeof item === "string" ? { url: item, caption: "" } : item)
+        .filter(({ url }) => typeof url === "string" && url.trim());
+
+      if (verticalVideoItems.length) {
+        verticalVideoContainer.classList.toggle("project-detail__vertical-video-grid", Array.isArray(project.verticalVideos));
+        verticalVideoContainer.innerHTML = verticalVideoItems
+          .map(({ url, caption }, index) => `
+            <figure class="project-detail__vertical-video-item">
+              ${caption ? `<figcaption class="project-detail__vertical-video-caption">${caption}</figcaption>` : ""}
+              ${renderProjectVideo(url, `${project.title} — вертикальное видео ${index + 1}`, "vertical")}
+            </figure>
+          `)
+          .join("");
+        verticalVideoContainer.hidden = false;
+      }
 
       gallery.innerHTML = project.gallery
         .map((src, index) => `<img class="project-gallery__image" src="${src}" alt="${project.title}, кадр ${index + 1}">`)
@@ -45,6 +70,41 @@
         `)
         .join("");
     });
+
+    function renderProjectVideo(url, title, orientation) {
+      const youtubeId = getYouTubeVideoId(url);
+      const videoClass = `project-detail__video project-detail__video--${orientation}`;
+
+      if (youtubeId) {
+        return `<iframe class="${videoClass}" src="https://www.youtube-nocookie.com/embed/${youtubeId}" title="Видео проекта ${title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+      }
+
+      const extension = url.split(/[?#]/)[0].split(".").pop().toLowerCase();
+      const videoType = extension === "mov" ? "video/quicktime" : extension === "m4v" ? "video/x-m4v" : "video/mp4";
+      return `<video class="${videoClass}" controls preload="metadata" playsinline aria-label="Видео проекта ${title}"><source src="${url}" type="${videoType}"></video>`;
+    }
+
+    function getYouTubeVideoId(url) {
+      try {
+        const parsedUrl = new URL(url);
+        const host = parsedUrl.hostname.replace(/^www\./, "");
+        let videoId = "";
+
+        if (host === "youtu.be") {
+          videoId = parsedUrl.pathname.slice(1);
+        } else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(host)) {
+          if (parsedUrl.pathname === "/watch") {
+            videoId = parsedUrl.searchParams.get("v") || "";
+          } else {
+            videoId = parsedUrl.pathname.match(/^\/(?:embed|shorts|live)\/([^/?]+)/)?.[1] || "";
+          }
+        }
+
+        return /^[\w-]{11}$/.test(videoId) ? videoId : null;
+      } catch {
+        return null;
+      }
+    }
   </script>
 </head>
 <body class="project-page">
@@ -61,13 +121,16 @@
   <!-- Страница проекта: заголовок, видео, описание и полноширинная галерея. -->
   <main class="page">
     <section id="motion" class="project-detail">
+      <span class="project-card__meta" data-project-meta></span>
       <h1 class="project-detail__title" data-project-title></h1>
 
-      <video class="project-detail__video project-detail__video--wide" data-project-video controls preload="metadata" playsinline></video>
+      <div class="project-detail__video-frame" data-project-video></div>
 
       <div id="about-project" class="project-detail__text">
         <p data-project-description></p>
       </div>
+
+      <div class="project-detail__vertical-video" data-project-vertical-video hidden></div>
     </section>
 
     <section id="gallery" class="project-gallery" aria-label="Галерея проекта" data-project-gallery></section>
