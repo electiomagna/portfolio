@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project | Nikolai Volkov Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script src="site-nav.js" defer></script>
   <script src="projects-data.js" defer></script>
   <script defer>
     document.addEventListener("DOMContentLoaded", () => {
@@ -111,7 +112,10 @@
   <!-- Шапка страницы проекта: возврат к главной и навигация по проекту. -->
   <header class="site-header">
     <a class="brand" href="index.html">nikolai volkov</a>
-    <nav class="site-nav" aria-label="Навигация страницы проекта">
+    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Навигация страницы проекта">
       <a href="index.html#about">about</a>
       <a href="index.html#projects">projects</a>
       <a href="index.html#contact">contact</a>

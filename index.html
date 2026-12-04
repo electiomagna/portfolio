@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nikolai Volkov Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <script src="site-nav.js" defer></script>
 </head>
 <body class="index">
   <!--
@@ -12,7 +13,10 @@
   -->
   <header class="site-header">
     <a class="brand" href="index.html">nikolai volkov</a>
-    <nav class="site-nav" aria-label=" навигация">
+    <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Навигация">
       <a href="#about">about</a>
       <a href="#projects">projects</a>
       <a href="#contact">contact</a>
@@ -23,6 +27,11 @@
     Основной контент страницы.
   -->
   <main class="page">
+    <div class="mobile-hero-intro" aria-label="Nikolai Volkov, traveler filmmaker climber">
+      <p class="mobile-hero-intro__name">Nikolai Volkov</p>
+      <p class="mobile-hero-intro__tagline">traveller filmmaker climber</p>
+    </div>
+
     <!--
       Верхний hero-блок.
     -->

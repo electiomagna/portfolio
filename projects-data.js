@@ -257,7 +257,7 @@ const portfolioProjects = [
   },
   {
     id: "lu4",
-    title: "Comp in Lu4",
+    title: "Competitions in Lu4",
     meta: "Lu4 climbing gym",
     preview: "images/lu4/0.jpg",
     cover: "images/lu4/2.jpg",
