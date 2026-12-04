@@ -983,7 +983,8 @@ iframe.project-detail__video {
     white-space: nowrap;
   }
 
-  .brand::before {
+  .brand::before,
+  .footer-brand::before {
     flex: 0 0 24px;
     width: 24px;
     height: 34px;
