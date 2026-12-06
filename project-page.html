@@ -61,6 +61,12 @@
         .map((src, index) => `<img class="project-gallery__image" src="${src}" alt="${project.title}, кадр ${index + 1}">`)
         .join("");
 
+      // Загружаем кадры галереи текущего проекта заранее, пока читают описание.
+      project.gallery.forEach((src) => {
+        const preloadedImage = new Image();
+        preloadedImage.src = src;
+      });
+
       relatedProjects.innerHTML = [previousProject, nextProject]
         .map((relatedProject, index) => `
           <a class="related-project-card" href="project-page.html?id=${relatedProject.id}">

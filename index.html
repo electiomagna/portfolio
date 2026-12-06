@@ -148,17 +148,13 @@
  <script src="projects-data.js"></script>
 <script>
   (() => {
-    // Заранее загружаем фотографии главной страницы и галерей проектов.
+    // Заранее загружаем фотографии нижней сетки главной страницы.
     const preloadHomeGallery = () => {
       const homeImages = [
         ...document
           .querySelectorAll(".placeholder-grid--home img[src]")
           .values()
-          .map((image) => image.currentSrc || image.src),
-        ...portfolioProjects.flatMap((project) => [
-          project.preview,
-          ...(project.gallery || [])
-        ])
+          .map((image) => image.currentSrc || image.src)
       ];
 
       [...new Set(homeImages)].forEach((src) => {
