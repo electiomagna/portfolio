@@ -91,8 +91,8 @@ const portfolioProjects = [
   },
   {
     id: "5x5",
-    title: "5x5 Comp",
-    meta: "Competitions in El Capitan",
+    title: "El Capitan 5x5",
+    meta: "El Capitan climbing gym",
     preview: "images/5x5/0.jpg",
     video: "https://pub-10a0bcd914084bce8ef79fe15bf29e97.r2.dev/5x5%20FULL%20final%205.m4v",
     videoPoster: "images/5x5/0.jpg",
@@ -170,7 +170,7 @@ const portfolioProjects = [
   {
     id: "elcap",
     title: "El Capitan 7 years",
-    meta: "Competitions in El Capitan",
+    meta: "El Capitan climbing gym",
     preview: "images/elcap_1/0.jpg",
     video: "https://pub-10a0bcd914084bce8ef79fe15bf29e97.r2.dev/ElCap%20Web.mp4",
     videoPoster: "images/elcap_1/0.jpg",
@@ -201,8 +201,8 @@ const portfolioProjects = [
   },
    {
     id: "climb art",
-    title: "Climb Art comp",
-    meta: "Competitions in Climb Art",
+    title: "Climb Art CUP",
+    meta: "Climb Art climbing gym",
     preview: "images/climb art/0.jpg",
     video: "https://pub-10a0bcd914084bce8ef79fe15bf29e97.r2.dev/ClimbArt%20-%20Final%20(Instagram).mp4",
     videoPoster: "images/climb art/0.jpg",
@@ -236,11 +236,13 @@ const portfolioProjects = [
   },
   {
     id: "X5",
-    title: "X5 - Severnaya Stena",
-    meta: "Competitions for X5 brand",
+    title: "X5 Brand Competitions",
+    meta: "Severnaya stena climbing gym",
     preview: "images/x5/0.jpg",
     video: "https://pub-10a0bcd914084bce8ef79fe15bf29e97.r2.dev/X5%20final%204.mp4",
     videoPoster: "images/x5/0.jpg",
+    verticalVideo: "https://pub-10a0bcd914084bce8ef79fe15bf29e97.r2.dev/X5%20Lexa%20Final5.mp4",
+    verticalVideoPoster: "video-posters/4.jpg",
     description:
       `Съемка для бренда Х5 на скалодроме Северная Стена Петроградская. 
       Динамичные соревнования по болдерингу среди новичков и любителей. 
@@ -267,7 +269,7 @@ const portfolioProjects = [
   },
   {
     id: "lu4",
-    title: "Competitions in Lu4",
+    title: "Lu4 Competitions",
     meta: "Lu4 climbing gym",
     preview: "images/lu4/0.jpg",
     cover: "images/lu4/2.jpg",
