@@ -747,6 +747,11 @@ iframe.project-detail__video {
   margin-bottom: 56px;
 }
 
+.project-detail__vertical-video[hidden] {
+  display: none;
+  margin: 0;
+}
+
 .project-detail__vertical-video-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

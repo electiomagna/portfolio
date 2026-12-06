@@ -134,7 +134,6 @@ const portfolioProjects = [
     gallery: [
       "images/Burgers/1.jpg",
       "images/Burgers/2.jpg",
-      "images/Burgers/3.jpg",
       "images/Burgers/4.jpg",
       "images/Burgers/5.jpg",
       "images/Burgers/6.jpg",
