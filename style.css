@@ -354,7 +354,7 @@ video {
 }
 
 .mobile-hero-intro__tagline {
-  margin: 10px 0 0;
+  margin: 14px 0 0;
   font-family: var(--type-mobile-hero-tagline-family);
   font-size: var(--type-mobile-hero-tagline-size);
   font-weight: var(--type-mobile-hero-tagline-weight);
@@ -377,6 +377,11 @@ video {
     text-align: center;
     text-shadow: 0 2px 16px rgba(0, 0, 0, 0.38);
     pointer-events: none;
+  }
+
+  .desktop-hero-intro .mobile-hero-intro__tagline {
+    font-size: clamp(9px, 0.75vw, 11px);
+    letter-spacing: 0.26em;
   }
 }
 
