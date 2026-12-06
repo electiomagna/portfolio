@@ -332,6 +332,7 @@ video {
 .home-hero__video {
   height: 100%;
   object-fit: cover;
+  object-position: 25% center;
 }
 
 .mobile-hero-intro {
