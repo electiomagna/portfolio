@@ -32,7 +32,7 @@
       if (project.cover) {
         videoContainer.innerHTML = `<img class="project-detail__cover" src="${project.cover}" alt="${project.title}">`;
       } else if (project.video) {
-        videoContainer.innerHTML = renderProjectVideo(project.video, project.title, "wide");
+        videoContainer.innerHTML = renderProjectVideo(project.video, project.title, "wide", project.videoPoster);
       } else {
         videoContainer.hidden = true;
       }
@@ -40,17 +40,17 @@
       const verticalVideoContainer = document.querySelector("[data-project-vertical-video]");
       const verticalVideoItems = [
         ...(Array.isArray(project.verticalVideos) ? project.verticalVideos : []),
-        ...(project.verticalVideo ? [project.verticalVideo] : [])
-      ].map((item) => typeof item === "string" ? { url: item, caption: "" } : item)
+        ...(project.verticalVideo ? [{ url: project.verticalVideo, poster: project.verticalVideoPoster }] : [])
+      ].map((item) => typeof item === "string" ? { url: item, caption: "", poster: "" } : item)
         .filter(({ url }) => typeof url === "string" && url.trim());
 
       if (verticalVideoItems.length) {
         verticalVideoContainer.classList.toggle("project-detail__vertical-video-grid", Array.isArray(project.verticalVideos));
         verticalVideoContainer.innerHTML = verticalVideoItems
-          .map(({ url, caption }, index) => `
+          .map(({ url, caption, poster }, index) => `
             <figure class="project-detail__vertical-video-item">
               ${caption ? `<figcaption class="project-detail__vertical-video-caption">${caption}</figcaption>` : ""}
-              ${renderProjectVideo(url, `${project.title} — вертикальное видео ${index + 1}`, "vertical")}
+              ${renderProjectVideo(url, `${project.title} — вертикальное видео ${index + 1}`, "vertical", poster)}
             </figure>
           `)
           .join("");
@@ -72,7 +72,7 @@
         .join("");
     });
 
-    function renderProjectVideo(url, title, orientation) {
+    function renderProjectVideo(url, title, orientation, poster = "") {
       const youtubeId = getYouTubeVideoId(url);
       const videoClass = `project-detail__video project-detail__video--${orientation}`;
 
@@ -82,7 +82,8 @@
 
       const extension = url.split(/[?#]/)[0].split(".").pop().toLowerCase();
       const videoType = extension === "mov" ? "video/quicktime" : extension === "m4v" ? "video/x-m4v" : "video/mp4";
-      return `<video class="${videoClass}" controls preload="metadata" playsinline aria-label="Видео проекта ${title}"><source src="${url}" type="${videoType}"></video>`;
+      const posterAttribute = poster ? ` poster="${poster}"` : "";
+      return `<video class="${videoClass}" controls preload="metadata" playsinline aria-label="Видео проекта ${title}"${posterAttribute}><source src="${url}" type="${videoType}"></video>`;
     }
 
     function getYouTubeVideoId(url) {

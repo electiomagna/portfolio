@@ -37,6 +37,10 @@
     -->
     <section class="home-hero" aria-label="Главный кадр">
       <img src="images/hero.jpg" alt="Главный кадр портфолио">
+      <div class="desktop-hero-intro" aria-label="Nikolai Volkov, traveler filmmaker climber">
+        <p class="mobile-hero-intro__name">Nikolai Volkov</p>
+        <p class="mobile-hero-intro__tagline">traveller filmmaker climber</p>
+      </div>
     </section>
 
     <!--
@@ -144,6 +148,31 @@
  <script src="projects-data.js"></script>
 <script>
   (() => {
+    // Заранее загружаем фотографии главной страницы и галерей проектов.
+    const preloadHomeGallery = () => {
+      const homeImages = [
+        ...document
+          .querySelectorAll(".placeholder-grid--home img[src]")
+          .values()
+          .map((image) => image.currentSrc || image.src),
+        ...portfolioProjects.flatMap((project) => [
+          project.preview,
+          ...(project.gallery || [])
+        ])
+      ];
+
+      [...new Set(homeImages)].forEach((src) => {
+        const preloadedImage = new Image();
+        preloadedImage.src = src;
+      });
+    };
+
+    if (document.readyState === "complete") {
+      preloadHomeGallery();
+    } else {
+      window.addEventListener("load", preloadHomeGallery, { once: true });
+    }
+
     const projects = document.querySelector("[data-projects-scroll]");
     if (!projects) return;
 
