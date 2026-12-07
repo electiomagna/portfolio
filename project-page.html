@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project | Nikolai Volkov Portfolio</title>
+  <base href="/">
+  <script>
+    (() => {
+      const path = window.location.pathname;
+      const cleanPath = path.replace(/\/+$/, "");
+      if (/^\/project\/[^/]+\/$/.test(path)) {
+        window.history.replaceState(null, "", `${cleanPath}${window.location.search}${window.location.hash}`);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="site-nav.js" defer></script>
   <script src="projects-data.js" defer></script>
@@ -11,7 +21,14 @@
     document.addEventListener("DOMContentLoaded", () => {
       const params = new URLSearchParams(window.location.search);
       const requestedId = params.get("id");
-      const project = portfolioProjects.find(({ id }) => id === requestedId) || portfolioProjects[0];
+      const projectSlug = (id) => String(id)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+      const routeSlug = window.location.pathname.match(/^\/project\/([^/]+)\/?$/)?.[1];
+      const project = portfolioProjects.find(({ id }) => projectSlug(id) === routeSlug)
+        || portfolioProjects.find(({ id }) => id === requestedId)
+        || portfolioProjects[0];
 
       document.title = `${project.title} | Nikolai Volkov Portfolio`;
 
@@ -69,7 +86,7 @@
 
       relatedProjects.innerHTML = [previousProject, nextProject]
         .map((relatedProject, index) => `
-          <a class="related-project-card" href="project-page.html?id=${relatedProject.id}">
+          <a class="related-project-card" href="/project/${projectSlug(relatedProject.id)}">
             <img src="${relatedProject.preview}" alt="${relatedProject.title}">
             <span class="related-project-card__meta">${index === 0 ? "previous project" : "next project"}</span>
             <span class="related-project-card__title">${relatedProject.title}</span>
@@ -118,14 +135,14 @@
 <body class="project-page">
   <!-- Шапка страницы проекта: возврат к главной и навигация по проекту. -->
   <header class="site-header">
-    <a class="brand" href="./">nikolai volkov</a>
+    <a class="brand" href="/">nikolai volkov</a>
     <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-navigation">
       <span></span><span></span><span></span>
     </button>
     <nav class="site-nav" id="primary-navigation" aria-label="Навигация страницы проекта">
-      <a href="index.html#about">about</a>
-      <a href="index.html#projects">projects</a>
-      <a href="index.html#contact">contact</a>
+      <a href="/about">about</a>
+      <a href="/projects">projects</a>
+      <a href="/contact">contact</a>
     </nav>
   </header>
 
@@ -154,7 +171,7 @@
 
   <!-- Футер с контактной информацией. -->
   <footer id="contact" class="site-footer">
-    <a class="footer-brand" href="index.html">nikolai volkov</a>
+    <a class="footer-brand" href="/">nikolai volkov</a>
     <nav class="footer-links" aria-label="Контакты">
       <a href="https://www.instagram.com/n.i.k.volkov?stkn=MWkydDV0azQ2YnQwbg%3D%3D&utm_source=qr" aria-label="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true">

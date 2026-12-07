@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nikolai Volkov Portfolio</title>
+  <base href="/">
+  <script>
+    (() => {
+      const path = window.location.pathname;
+      const cleanPath = path.replace(/\/+$/, "");
+      if (/^\/(about|projects|contact)\/$/.test(path)) {
+        window.history.replaceState(null, "", `${cleanPath}${window.location.search}${window.location.hash}`);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="site-nav.js" defer></script>
 </head>
@@ -12,14 +22,14 @@
     Шапка главной страницы.
   -->
   <header class="site-header">
-    <a class="brand" href="./">nikolai volkov</a>
+    <a class="brand" href="/">nikolai volkov</a>
     <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="primary-navigation">
       <span></span><span></span><span></span>
     </button>
     <nav class="site-nav" id="primary-navigation" aria-label="Навигация">
-      <a href="#about">about</a>
-      <a href="#projects">projects</a>
-      <a href="#contact">contact</a>
+      <a href="/about">about</a>
+      <a href="/projects">projects</a>
+      <a href="/contact">contact</a>
     </nav>
   </header>
 
@@ -124,7 +134,7 @@
     Внизу дублируются контакты, чтобы до них было легко добраться в конце страницы.
   -->
   <footer id="contact" class="site-footer">
-    <a class="footer-brand" href="index.html">nikolai volkov</a>
+    <a class="footer-brand" href="/">nikolai volkov</a>
     <nav class="footer-links" aria-label="Контакты">
       <a href="https://www.instagram.com/n.i.k.volkov?stkn=MWkydDV0azQ2YnQwbg%3D%3D&utm_source=qr" aria-label="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -172,6 +182,11 @@
     const projects = document.querySelector("[data-projects-scroll]");
     if (!projects) return;
 
+    const slugifyProjectId = (id) => String(id)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
     const backdropsContainer = projects.querySelector("[data-project-backdrops]");
 
     // Создаём карточки проектов автоматически из projects-data.js.
@@ -180,7 +195,7 @@
       portfolioProjects
         .map(
           (project) => `
-            <a class="project-card" href="project-page.html?id=${project.id}">
+            <a class="project-card" href="/project/${slugifyProjectId(project.id)}">
               <img src="${project.preview}" alt="${project.title}">
               <span class="project-card__meta">${project.meta}</span>
               <span class="project-card__title">${project.title}</span>
@@ -298,6 +313,14 @@
       passive: true
     });
     window.addEventListener("resize", updateActiveProject);
+
+    const routePath = window.location.pathname.replace(/\/+$/, "");
+    const routeSection = routePath.split("/").pop();
+    if (["about", "projects", "contact"].includes(routeSection)) {
+      requestAnimationFrame(() => {
+        document.getElementById(routeSection)?.scrollIntoView();
+      });
+    }
   })();
 </script>
 </body>
