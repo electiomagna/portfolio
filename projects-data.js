@@ -126,7 +126,7 @@ const portfolioProjects = [
     title: "Burgers",
     meta: "Improvisation",
     preview: "images/Burgers/3.jpg",
-    video: "https://pub-10a0bcd914084bce8ef79fe15bf29e97.r2.dev/%D0%91%D1%83%D1%80%D0%B3%D0%B5%D1%80%D1%8B%20%D0%BD%D0%B0%20%D0%93%D1%80%D0%B8%D0%BB%D0%B5%20v1.mp4",
+    video: "https://pub-10a0bcd914084bce8ef79fe15bf29e97.r2.dev/%D0%91%D1%83%D1%80%D0%B3%D0%B5%D1%80%D1%8B%20%D0%BD%D0%B0%20%D0%93%D1%80%D0%B8%D0%BB%D0%B5.mp4",
     videoPoster: "images/Burgers/3.jpg",
     description:
       `Короткая визуальная история про приготовление бургеров на гриле. 
