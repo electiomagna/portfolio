@@ -220,6 +220,7 @@
     let activeIndex = -1;
     let isScrolling = false;
     let scrollSettleTimer;
+    let scrollUpdateFrame = 0;
 
     const setActiveProject = (index) => {
       if (index === activeIndex) return;
@@ -289,6 +290,12 @@
 
     const handleScroll = () => {
       isScrolling = true;
+      if (!scrollUpdateFrame) {
+        scrollUpdateFrame = requestAnimationFrame(() => {
+          scrollUpdateFrame = 0;
+          updateActiveProject();
+        });
+      }
       clearTimeout(scrollSettleTimer);
       scrollSettleTimer = setTimeout(finishScroll, 250);
     };

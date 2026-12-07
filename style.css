@@ -421,7 +421,7 @@ video {
   opacity: 0;
   filter: brightness(0.68);
   pointer-events: none;
-  transition: opacity 300ms ease;
+  transition: opacity 520ms ease-in-out;
 }
 
 .project-backdrop.is-active {
