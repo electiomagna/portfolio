@@ -131,7 +131,7 @@ html {
   --type-project-meta-size:13px;
   --type-project-meta-weight: 400;
   --type-project-title-family: var(--type-body-family); /* Проект - название */
-  --type-project-title-size: clamp(25px, 2vw, 55px);
+  --type-project-title-size: clamp(25px, 2vw, 35px);
   --type-project-title-weight: 400;
   --type-project-title-active-weight: 700;
 
@@ -140,11 +140,11 @@ html {
   --type-about-label-size: 25px;
   --type-about-label-weight: 700;
   --type-about-quote-family: var(--type-body-family);
-  --type-about-quote-size: 13px;
+  --type-about-quote-size: 14px;
   --type-about-quote-weight: 400;
   --about-quote-margin-top: 24px;
   --type-about-body-family: var(--type-body-family);
-  --type-about-body-size: 13px;
+  --type-about-body-size: 14px;
   --type-about-body-weight: 400;
 
   /* Ссылки и подписи в нижнем блоке. */
@@ -634,7 +634,7 @@ video {
 }
 
 .about-preview__copy .about-text + .about-quote {
-  margin-top: 150px;
+  margin-top: 50px;
 }
 /* Круглые ссылки на соцсети в about-блоке. */
 .social-links {
