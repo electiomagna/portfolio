@@ -3,6 +3,9 @@ import re
 
 
 ROOT = Path(__file__).resolve().parent.parent
+GENERATED_DIR = ROOT / "_generated"
+ROUTES_DIR = GENERATED_DIR / "routes"
+INCLUDES_DIR = GENERATED_DIR / "includes"
 
 
 def slugify(value):
@@ -22,16 +25,31 @@ def write_route(source, route, label):
     print(f"Generated /{route}/ ({label})")
 
     wrapper_name = "route-" + route.replace("/", "-") + ".html"
-    wrapper = ROOT / wrapper_name
+    wrapper = ROUTES_DIR / wrapper_name
+    template_name = "home-page-template.html" if source == "index.html" else "project-page-template.html"
     wrapper.write_text(
-        f"---\npermalink: /{route}\n---\n{{% include_relative {source} %}}\n",
+        f"---\npermalink: /{route}\n---\n{{% include {template_name} %}}\n",
         encoding="utf-8",
     )
-    print(f"Configured Jekyll permalink /{route} ({wrapper_name})")
+    print(f"Configured Jekyll permalink /{route} (_routes/{wrapper_name})")
 
+
+ROUTES_DIR.mkdir(exist_ok=True)
+INCLUDES_DIR.mkdir(exist_ok=True)
 
 for old_route in ROOT.glob("route-*.html"):
     old_route.unlink()
+for old_route in ROUTES_DIR.glob("route-*.html"):
+    old_route.unlink()
+
+(INCLUDES_DIR / "home-page-template.html").write_text(
+    (ROOT / "index.html").read_text(encoding="utf-8"),
+    encoding="utf-8",
+)
+(INCLUDES_DIR / "project-page-template.html").write_text(
+    (ROOT / "project-page.html").read_text(encoding="utf-8"),
+    encoding="utf-8",
+)
 
 for section in ("about", "projects", "contact"):
     write_route("index.html", section, f"section {section}")
