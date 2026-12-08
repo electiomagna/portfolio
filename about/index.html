@@ -326,6 +326,20 @@
     const routeSection = routePath.split("/").pop();
     if (["about", "projects", "contact"].includes(routeSection)) {
       requestAnimationFrame(() => {
+        if (routeSection === "projects" && window.matchMedia("(max-width: 640px)").matches) {
+          const firstProject = cards[0];
+          if (!firstProject) return;
+
+          const headerHeight = parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue("--header-height")
+          ) || 0;
+          const firstProjectStyles = getComputedStyle(firstProject);
+          const projectGap = parseFloat(firstProjectStyles.paddingBottom) || 0;
+          const top = firstProject.getBoundingClientRect().top + window.scrollY - headerHeight - projectGap;
+          window.scrollTo({ top, behavior: "auto" });
+          return;
+        }
+
         document.getElementById(routeSection)?.scrollIntoView();
       });
     }
