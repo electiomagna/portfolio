@@ -26,22 +26,6 @@ html {
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("fonts/Inter-ExtraBold.woff2") format("woff2");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Manrope";
   src: url("fonts/Manrope-ExtraLight.ttf") format("truetype");
   font-weight: 200;
@@ -113,7 +97,7 @@ html {
   --type-navigation-family: var(--type-header-family); /* About / Projects / Contact */
   --type-navigation-size: 11px;
   --type-navigation-size-mobile: 11px;
-  --type-navigation-weight: 400;
+  --type-navigation-weight: 800;
 
   /* Имя и описание поверх главного фото на мобильном. */
   --type-mobile-hero-name-family: var(--type-header-family);
